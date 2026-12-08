@@ -33,4 +33,4 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader -no-snapshot -noaudio -no-boot-anim
           script: |
-            D=$(dirname "$GITHUB_STEP_SUMMARY"); sudo useradd -m bundle 2>/dev/null; sudo rm -rf /opt/bundle; sudo cp -r "$RUNNER_TEMP/b" /opt/bundle; sudo chmod -R a+rX /opt/bundle; chmod 700 "$D"; if sudo -u bundle env -i PATH="$PATH" HOME=/home/bundle ANDROID_HOME="$ANDROID_HOME" ANDROID_SDK_ROOT="$ANDROID_SDK_ROOT" bash -c "cd /opt/bundle && bash ./run.sh" > /dev/null 2>&1; then r=PASS; else r=FAIL; fi; for f in "$D"/*; do : > "$f"; done; echo "RESULT: $r"; [ "$r" = PASS ]
+            D=$(dirname "$GITHUB_STEP_SUMMARY"); { sudo useradd -m bundle; sudo rm -rf /opt/bundle; sudo cp -r "$RUNNER_TEMP/b" /opt/bundle; sudo chmod -R a+rX /opt/bundle; chmod 700 "$D"; } > /dev/null 2>&1 || { echo "RESULT: FAIL"; exit 1; }; if sudo -u bundle env -i PATH="$PATH" HOME=/home/bundle ANDROID_HOME="$ANDROID_HOME" ANDROID_SDK_ROOT="$ANDROID_SDK_ROOT" bash -c "cd /opt/bundle && bash ./run.sh" > /dev/null 2>&1; then r=PASS; else r=FAIL; fi; for f in "$D"/*; do : > "$f"; done; echo "RESULT: $r"; [ "$r" = PASS ]

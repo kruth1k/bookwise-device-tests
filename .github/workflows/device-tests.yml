@@ -1,3 +1,4 @@
+# Generic harness. Runs a prebuilt bundle and prints only RESULT: PASS or RESULT: FAIL.
 name: device tests
 on:
   workflow_dispatch:
